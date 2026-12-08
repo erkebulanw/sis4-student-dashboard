@@ -1,38 +1,49 @@
-# sis4-student-dashboard
+# Student Hub (SIS 4, JS Framework Vue)
 
-This template should help get you started developing with Vue 3 in Vite.
+Student Dashboard built with Vue 3 and Ant Design Vue. Data is fetched from a REST API with axios.
 
-## Recommended IDE Setup
+**API:** https://dummyjson.com (users, todos, posts)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Pages
 
-## Recommended Browser Setup
+- **Dashboard**: statistics cards (students, assignments, completed, announcements) and an assignments progress bar
+- **Students**: Ant Design table with server-side pagination and search
+- **Assignments**: table with status tags and a filter (All / Pending / Done)
+- **Announcements**: card grid with skeleton loading
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Async states
 
-## Customize configuration
+Every page that fetches data handles:
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- **loading**: `a-spin`, table `loading` prop, `a-skeleton`
+- **success**: data rendered in tables, cards and statistics
+- **error**: `a-alert` / `a-result` with a retry button
 
-## Project Setup
+## Ant Design Vue components used
 
-```sh
-npm install
+`a-layout`, `a-menu`, `a-card`, `a-table`, `a-input-search`, `a-avatar`, `a-tag`, `a-radio-group`, `a-statistic`, `a-progress`, `a-row` / `a-col`, `a-spin`, `a-skeleton`, `a-alert`, `a-result`, `a-button`
+
+## Tech stack
+
+Vue 3 (Composition API, `<script setup>`), Vue Router 4, Ant Design Vue 4, axios, Vite
+
+## Project structure
+
+```
+src/
+  api/          axios client and requests
+  router/       routes (lazy loaded)
+  views/        Dashboard, Students, Assignments, Announcements
+  App.vue       layout (sider, header, content)
 ```
 
-### Compile and Hot-Reload for Development
+## Run locally
 
-```sh
+```bash
+git clone https://github.com/erkebulanw/sis4-student-dashboard.git
+cd sis4-student-dashboard
+npm install
 npm run dev
 ```
 
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
+Open http://localhost:5173
